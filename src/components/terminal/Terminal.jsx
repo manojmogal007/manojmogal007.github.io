@@ -25,8 +25,14 @@ function Terminal() {
 
       const onMove = (ev) => {
         const clientX = ev.touches ? ev.touches[0].clientX : ev.clientX;
-        const max = Math.min(window.innerWidth - MIN_WIDTH, window.innerWidth * 0.85);
-        const next = Math.max(MIN_WIDTH, Math.min(max, window.innerWidth - clientX));
+        const max = Math.min(
+          window.innerWidth - MIN_WIDTH,
+          window.innerWidth * 0.85,
+        );
+        const next = Math.max(
+          MIN_WIDTH,
+          Math.min(max, window.innerWidth - clientX),
+        );
         setTerminalWidth(next);
       };
 
@@ -45,7 +51,7 @@ function Terminal() {
       window.addEventListener("touchmove", onMove, { passive: false });
       window.addEventListener("touchend", onUp);
     },
-    [setTerminalWidth, setIsResizing]
+    [setTerminalWidth, setIsResizing],
   );
 
   return (
@@ -68,7 +74,9 @@ function Terminal() {
         >
           <div
             className={`mx-auto h-full w-[2px] transition-colors ${
-              isResizing ? "bg-violet-500" : "bg-white/10 group-hover:bg-violet-500/60"
+              isResizing
+                ? "bg-violet-500"
+                : "bg-white/10 group-hover:bg-violet-500/60"
             }`}
           />
         </div>
@@ -83,11 +91,11 @@ function Terminal() {
         {/* Title bar */}
         <div className="flex items-center justify-between px-4 py-2.5 border-b border-white/10 bg-slate-900/60">
           <div className="flex items-center gap-2">
-            <span className="w-3 h-3 rounded-full bg-red-500/80" />
+            {/* <span className="w-3 h-3 rounded-full bg-red-500/80" />
             <span className="w-3 h-3 rounded-full bg-yellow-500/80" />
-            <span className="w-3 h-3 rounded-full bg-green-500/80" />
-            <span className="ml-3 text-xs font-mono text-slate-400">
-              manoj@portfolio: ~
+            <span className="w-3 h-3 rounded-full bg-green-500/80" /> */}
+            <span className="text-xs font-mono text-slate-400">
+              manojmogal@portfolio: ~
             </span>
           </div>
           <button

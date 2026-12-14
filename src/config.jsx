@@ -25,3 +25,5 @@ export const themeConfig = {
     light: "#6A7895",
   },
 };
+
+export const CAREER_START = new Date(2024, 0, 1); // Jan 2024

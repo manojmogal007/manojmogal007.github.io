@@ -1,6 +1,7 @@
 import { useRef, useState, useEffect } from "react";
 import { SiGmail, SiLinkedin, SiGithub } from "react-icons/si";
 import { FaPhoneAlt, FaLink } from "react-icons/fa";
+import { CAREER_START } from "../../config";
 
 // Turn URLs, emails and phone numbers inside terminal output into clickable
 // links. Everything else is rendered as plain text. Links open in a new tab.
@@ -48,7 +49,7 @@ const linkify = (text) => {
       >
         <Icon className={`${color} text-base shrink-0 no-underline`} />
         {full}
-      </a>
+      </a>,
     );
     lastIndex = match.index + full.length;
   }
@@ -82,12 +83,25 @@ const LINKEDIN_URL = "https://www.linkedin.com/in/manoj-mogal-8830341b2/";
 
 // Everything discoverable via `help` and Tab-completion.
 const COMMANDS = [
-  "help", "about", "skills", "projects", "contact", "socials",
-  "whoami", "resume", "neofetch", "gh", "li", "ls", "cd", "date", "clear",
+  "help",
+  "about",
+  "skills",
+  "projects",
+  "contact",
+  "socials",
+  "whoami",
+  "resume",
+  "neofetch",
+  "gh",
+  "li",
+  "ls",
+  "cd",
+  "date",
+  "clear",
 ];
 
 const HELP = `Available commands:\n${[
-  "help      — this message",
+  "help      — see all available commands",
   "about     — who I am",
   "skills    — my tech stack",
   "projects  — selected work",
@@ -106,11 +120,31 @@ const HELP = `Available commands:\n${[
   .join("\n")}\n\nTip: press Tab to autocomplete · ↑/↓ for history.`;
 
 // Years of experience since Jan 2024 (keeps neofetch's "uptime" current).
-const yearsUp = () =>
-  Math.max(
-    1,
-    Math.floor((Date.now() - new Date(2024, 0, 1).getTime()) / 3.15576e10)
-  );
+const yearsUp = () => {
+  const today = new Date();
+
+  let years = today.getFullYear() - CAREER_START.getFullYear();
+  let months = today.getMonth() - CAREER_START.getMonth();
+
+  if (today.getDate() < CAREER_START.getDate()) {
+    months--;
+  }
+
+  if (months < 0) {
+    years--;
+    months += 12;
+  }
+
+  if (months === 0 && today.getDate() === CAREER_START.getDate()) {
+    return `${years}`;
+  }
+
+  if (months > 8) {
+    return `~${years + 1}`;
+  }
+
+  return `${years}+`;
+};
 
 const neofetch = () => {
   const logo = [
@@ -119,17 +153,19 @@ const neofetch = () => {
     " |      |  ",
     " |______|  ",
     "           ",
-    "  < / >    ",
+    "   < / >   ",
     "           ",
+    // "           ",
   ];
   const info = [
     "manoj@portfolio",
     "----------------",
-    "Role:    Frontend Developer",
-    "Company: Portqii",
-    `Uptime:  ${yearsUp()}+ years`,
-    "Stack:   React · TS · Tailwind",
-    "Editor:  VS Code · Coffee ∞",
+    "Role:       Frontend Developer",
+    "Company:    Portqii",
+    `Uptime:     ${yearsUp()}+ years`,
+    "Stack:      React · TS · Tailwind",
+    "Editor:     VS Code · Coffee ∞",
+    // "AI Editors: Claude · Cursor",
   ];
   return logo.map((l, i) => l + (info[i] ? "  " + info[i] : "")).join("\n");
 };
@@ -137,7 +173,7 @@ const neofetch = () => {
 // Levenshtein distance → power the "did you mean?" hint.
 const editDistance = (a, b) => {
   const dp = Array.from({ length: a.length + 1 }, () =>
-    new Array(b.length + 1).fill(0)
+    new Array(b.length + 1).fill(0),
   );
   for (let i = 0; i <= a.length; i++) dp[i][0] = i;
   for (let j = 0; j <= b.length; j++) dp[0][j] = j;
@@ -146,7 +182,7 @@ const editDistance = (a, b) => {
       dp[i][j] = Math.min(
         dp[i - 1][j] + 1,
         dp[i][j - 1] + 1,
-        dp[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)
+        dp[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1),
       );
     }
   }
@@ -198,7 +234,10 @@ const runCommand = (raw) => {
       window.open(LINKEDIN_URL, "_blank", "noopener");
       return "Opening LinkedIn ↗";
     case "ls":
-      return SECTIONS.filter((s) => s !== "home").join("   ") + "\n(try: cd projects)";
+      return (
+        SECTIONS.filter((s) => s !== "home").join("   ") +
+        "\n(try: cd projects)"
+      );
     case "cd":
       if (!arg)
         return "usage: cd <section>  —  about | skills | projects | contact | home";
@@ -252,8 +291,10 @@ export default function TerminalSection() {
       index += step;
       setHistory((prev) =>
         prev.map((item) =>
-          item.id === id ? { ...item, output: fullOutput.slice(0, index) } : item
-        )
+          item.id === id
+            ? { ...item, output: fullOutput.slice(0, index) }
+            : item,
+        ),
       );
       if (index >= fullOutput.length) clearInterval(interval);
     }, 15);
@@ -302,7 +343,8 @@ export default function TerminalSection() {
     } else if (e.key === "ArrowUp") {
       e.preventDefault();
       if (!cmdHistory.length) return;
-      const pos = histPos === -1 ? cmdHistory.length - 1 : Math.max(0, histPos - 1);
+      const pos =
+        histPos === -1 ? cmdHistory.length - 1 : Math.max(0, histPos - 1);
       setHistPos(pos);
       setInput(cmdHistory[pos]);
     } else if (e.key === "ArrowDown") {

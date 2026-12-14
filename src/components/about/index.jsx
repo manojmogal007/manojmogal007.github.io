@@ -5,10 +5,9 @@ import {
   AiOutlineCoffee,
 } from "react-icons/ai";
 import { projectsConfig } from "../projects";
-
+import { CAREER_START } from "../../config";
 // Career start date — years of experience is derived from this so the
 // stat never needs manual updating.
-const CAREER_START = new Date(2024, 0, 1); // Jan 2024
 
 const yearsOfExperience = () => {
   const today = new Date();
