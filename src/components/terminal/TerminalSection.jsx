@@ -162,7 +162,7 @@ const neofetch = () => {
     "----------------",
     "Role:       Frontend Developer",
     "Company:    Portqii",
-    `Uptime:     ${yearsUp()}+ years`,
+    `Uptime:     ${yearsUp()} years`,
     "Stack:      React · TS · Tailwind",
     "Editor:     VS Code · Coffee ∞",
     // "AI Editors: Claude · Cursor",
